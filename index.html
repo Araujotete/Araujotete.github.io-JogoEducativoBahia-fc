@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show do Milhão do Bahia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a4a9e 0%, #1e73be 50%, #e30613 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #0a4a9e, #e30613);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .menu-screen {
+            text-align: center;
+        }
+
+        .menu-title {
+            font-size: 28px;
+            color: #0a4a9e;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .subject-btn {
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .subject-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-portugues { background: linear-gradient(135deg, #e30613, #c00512); }
+        .btn-matematica { background: linear-gradient(135deg, #0a4a9e, #083a7e); }
+        .btn-ciencias { background: linear-gradient(135deg, #28a745, #20803a); }
+        .btn-historia { background: linear-gradient(135deg, #ffc107, #e0a800); color: #333; }
+        .btn-geografia { background: linear-gradient(135deg, #17a2b8, #138496); }
+        .btn-atualidades { background: linear-gradient(135deg, #6f42c1, #5a34a0); }
+        .btn-ingles { background: linear-gradient(135deg, #fd7e14, #e56a00); }
+        .btn-misto { background: linear-gradient(135deg, #6c757d, #545b62); }
+        .btn-memoria { background: linear-gradient(135deg, #dc3545, #c82333); }
+
+        .prize-ladder {
+            background: linear-gradient(135deg, #0a4a9e, #1e73be);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .prize-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .prize-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .prize-item {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .prize-item.current {
+            background: #ffd700;
+            color: #0a4a9e;
+            font-weight: bold;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 15px;
+            color: #0a4a9e;
+            font-weight: bold;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .score-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .help-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .help-btn {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 3px solid #0a4a9e;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .help-btn:hover:not(:disabled) {
+            background: #0a4a9e;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .help-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            border-color: #ccc;
+        }
+
+        .help-btn.used {
+            background: #e9ecef;
+            border-color: #dee2e6;
+            text-decoration: line-through;
+        }
+
+        .speaker-btn {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 3px solid #28a745;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .speaker-btn:hover {
+            background: #28a745;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .speaker-btn.speaking {
+            background: #28a745;
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #0a4a9e;
+        }
+
+        .subject-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .portugues { background: #e30613; }
+        .matematica { background: #0a4a9e; }
+        .ciencias { background: #28a745; }
+        .historia { background: #ffc107; color: #333; }
+        .geografia { background: #17a2b8; }
+        .atualidades { background: #6f42c1; }
+        .ingles { background: #fd7e14; }
+
+        .question-text {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .hint-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .hint-box.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hint-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        .hint-text {
+            color: #856404;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-btn {
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 3px solid #dee2e6;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            border-color: #0a4a9e;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(10, 74, 158, 0.2);
+        }
+
+        .option-btn.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+            animation: pulse 0.5s;
+        }
+
+        .option-btn.incorrect {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+            animation: shake 0.5s;
+        }
+
+        .option-btn.highlighted {
+            background: #ffd700;
+            border-color: #ffc107;
+            animation: glow 1s infinite;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px #ffc107; }
+            50% { box-shadow: 0 0 20px #ffc107; }
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #0a4a9e, #1e73be);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(10, 74, 158, 0.3);
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .feedback.skipped {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+
+        .final-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .trophy {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .final-score {
+            font-size: 36px;
+            color: #0a4a9e;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #e30613;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            background: #c00512;
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0a4a9e, #e30613);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Memory Game Styles */
+        .memory-game-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .card-front {
+            background: white;
+            transform: rotateY(180deg);
+        }
+
+        .card-front img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #0a4a9e, #1e73be);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-back img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .memory-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 15px;
+            color: #0a4a9e;
+            font-weight: bold;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            margin-top: 5px;
+        }
+
+        .memory-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .memory-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .new-game-btn {
+            background: linear-gradient(135deg, #28a745, #20803a);
+            color: white;
+        }
+
+        .new-game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .back-menu-btn {
+            background: linear-gradient(135deg, #e30613, #c00512);
+            color: white;
+        }
+
+        .back-menu-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(227, 6, 19, 0.3);
+        }
+
+        .victory-message {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #28a745, #20803a);
+            color: white;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: bold;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="https://raw.githubusercontent.com/Araujotete/Jogo-Interativo-do-Bahia-fc/main/mascote-esporte-clube-bahia-logo-png_seeklogo-385211.png" alt="Mascote Bahia" class="logo-img">
+                <div class="logo">BAHIA</div>
+                <img src="https://raw.githubusercontent.com/Araujotete/Jogo-Interativo-do-Bahia-fc/main/ECBahia.png" alt="Escudo Bahia" class="logo-img">
+            </div>
+            <div class="subtitle">Show do Milhão do Esquadrão de Aço</div>
+        </div>
+
+        <div id="menuScreen" class="menu-screen">
+            <div class="menu-title">Escolha sua matéria:</div>
+            <div class="subject-grid">
+                <button class="subject-btn btn-portugues" onclick="startGame('portugues')">📚 Português</button>
+                <button class="subject-btn btn-matematica" onclick="startGame('matematica')">🔢 Matemática</button>
+                <button class="subject-btn btn-ciencias" onclick="startGame('ciencias')">🔬 Ciências</button>
+                <button class="subject-btn btn-historia" onclick="startGame('historia')">📜 História</button>
+                <button class="subject-btn btn-geografia" onclick="startGame('geografia')">🌍 Geografia</button>
+                <button class="subject-btn btn-atualidades" onclick="startGame('atualidades')">📰 Atualidades</button>
+                <button class="subject-btn btn-ingles" onclick="startGame('ingles')">🇬🇧 Inglês</button>
+                <button class="subject-btn btn-misto" onclick="startGame('misto')">🎲 Misto</button>
+                <button class="subject-btn btn-memoria" onclick="startMemoryGame()">🧠 Jogo da Memória</button>
+            </div>
+        </div>
+
+        <div id="gameScreen" class="hidden">
+            <div class="prize-ladder">
+                <div class="prize-title">⭐ ESCADA DE PRÊMIOS ⭐</div>
+                <div class="prize-list" id="prizeList"></div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="score-board">
+                <div class="score-item">
+                    <div class="score-label">PRÊMIO ATUAL</div>
+                    <div class="score-value" id="currentPrize">R$ 0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">QUESTÃO</div>
+                    <div class="score-value"><span id="currentQuestion">1</span>/20</div>
+                </div>
+            </div>
+
+            <div class="help-buttons">
+                <button class="speaker-btn" id="speakerBtn" onclick="readQuestion()">
+                    <span>🔊</span> Ouvir Questão
+                </button>
+                <button class="help-btn" id="skipBtn" onclick="useSkip()">
+                    <span>⏭️</span> Pular
+                </button>
+                <button class="help-btn" id="guruBtn" onclick="useGuru()">
+                    <span>💡</span> Guru
+                </button>
+                <button class="help-btn" id="genieBtn" onclick="useGenie()">
+                    <span>🧞</span> Gênio
+                </button>
+            </div>
+
+            <div id="gameArea">
+                <div class="question-card">
+                    <span class="subject-badge" id="subjectBadge">Português</span>
+                    <div class="question-text" id="questionText"></div>
+                    <div class="hint-box" id="hintBox">
+                        <div class="hint-title">💡 Dica do Guru:</div>
+                        <div class="hint-text" id="hintText"></div>
+                    </div>
+                    <div class="options" id="optionsArea"></div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+                <button class="next-btn" id="nextBtn">PRÓXIMA QUESTÃO ⚽</button>
+            </div>
+        </div>
+
+        <div class="final-screen" id="finalScreen">
+            <div class="trophy">🏆</div>
+            <h2>Parabéns, Torcedor do Bahia!</h2>
+            <div class="final-score" id="finalScore"></div>
+            <p id="finalMessage"></p>
+            <button class="restart-btn" onclick="backToMenu()">VOLTAR AO MENU</button>
+        </div>
+
+        <div id="memoryGameScreen" class="hidden">
+            <div class="memory-game-container">
+                <div class="memory-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">MOVIMENTOS</div>
+                        <div class="stat-value" id="moves">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">PARES</div>
+                        <div class="stat-value"><span id="pairs">0</span>/6</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">TEMPO</div>
+                        <div class="stat-value" id="timer">0:00</div>
+                    </div>
+                </div>
+
+                <div class="victory-message" id="victoryMessage">
+                    🎉 PARABÉNS! Você completou o jogo!
+                </div>
+
+                <div class="memory-board" id="memoryBoard"></div>
+
+                <div class="memory-buttons">
+                    <button class="memory-btn new-game-btn" onclick="resetMemoryGame()">🔄 NOVO JOGO</button>
+                    <button class="memory-btn back-menu-btn" onclick="backToMenuFromMemory()">⬅️ VOLTAR AO MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Memory Game Images - URLs CORRIGIDAS
+        const memoryImages = [
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/1.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/2.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/3.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/4.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/5.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/6.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/7.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/8.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/9.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/10.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/11.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/12.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/13.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/14.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/15.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/16.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/17.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/18.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/19.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/20.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/21.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/22.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/23.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/24.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/25.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/26.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/27.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/28.png',
+            'https://raw.githubusercontent.com/Araujotete/Jogo-educativotivo-do-Bahia-fc---jogadores/main/29.png'
+        ];
+
+        const cardBackImage = 'https://raw.githubusercontent.com/Araujotete/Jogo-Interativo-do-Bahia-fc/main/ECBahia.png';
+
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let timerInterval = null;
+        let seconds = 0;
+
+        const prizeValues = [
+            'R$ 1.000', 'R$ 2.000', 'R$ 3.000', 'R$ 4.000', 'R$ 5.000',
+            'R$ 10.000', 'R$ 20.000', 'R$ 30.000', 'R$ 40.000', 'R$ 50.000',
+            'R$ 100.000', 'R$ 200.000', 'R$ 300.000', 'R$ 400.000', 'R$ 500.000',
+            'R$ 600.000', 'R$ 700.000', 'R$ 800.000', 'R$ 900.000', 'R$ 1.000.000'
+        ];
+
+        const allQuestions = {
+            portugues: [
+                { question: 'Qual é o plural correto da palavra "gol"?', options: ['Gols', 'Góis', 'Goles', 'Golões'], correct: 0, hint: 'Palavras terminadas em "L" geralmente formam plural com "S"' },
+                { question: 'Qual palavra está escrita corretamente?', options: ['Campião', 'Campeão', 'Canpeão', 'Campiãu'], correct: 1, hint: 'Lembre-se do ditongo "ão" com E antes' },
+                { question: 'Qual é o antônimo de "vitória"?', options: ['Empate', 'Derrota', 'Gol', 'Jogo'], correct: 1, hint: 'É o oposto, quando você perde' },
+                { question: 'Qual é o sinônimo de "torcida"?', options: ['Time', 'Estádio', 'Arquibancada', 'Campo'], correct: 2, hint: 'É onde os torcedores ficam no estádio' },
+                { question: 'Complete: O Bahia ____ muitos títulos.', options: ['tem', 'têm', 'tém', 'ten'], correct: 0, hint: 'O verbo está no singular porque Bahia é singular' },
+                { question: 'Qual a classe gramatical da palavra "azul"?', options: ['Substantivo', 'Verbo', 'Adjetivo', 'Advérbio'], correct: 2, hint: 'Indica uma característica, uma qualidade' },
+                { question: 'Quantas sílabas tem a palavra "futebol"?', options: ['2', '3', '4', '5'], correct: 1, hint: 'Separe: fu-te-bol' },
+                { question: 'Qual é o aumentativo de "bola"?', options: ['Bolinha', 'Bolão', 'Bolona', 'Bolaça'], correct: 1, hint: 'Termina com "ão" para indicar tamanho grande' },
+                { question: 'Qual é o diminutivo de "campo"?', options: ['Campinho', 'Campão', 'Campozinho', 'Campito'], correct: 0, hint: 'Usa "inho" para indicar tamanho pequeno' },
+                { question: 'A palavra "Bahia" é um:', options: ['Substantivo próprio', 'Substantivo comum', 'Adjetivo', 'Verbo'], correct: 0, hint: 'É um nome específico de lugar' },
+                { question: 'Qual frase está correta?', options: ['O time jogou bem', 'O time jogou bom', 'O time jogou bon', 'O time jogou bens'], correct: 0, hint: '"Bem" é advérbio, modifica o verbo "jogou"' },
+                { question: 'O plural de "capitão" é:', options: ['Capitãos', 'Capitães', 'Capitons', 'Capitães'], correct: 1, hint: 'Palavras em "ão" podem fazer plural em "ães"' },
+                { question: 'Quantas vogais tem em "estadio"?', options: ['2', '3', '4', '5'], correct: 2, hint: 'Conte: e-a-i-o são as vogais' },
+                { question: 'Qual é o feminino de "jogador"?', options: ['Jogadora', 'Jogadeira', 'Jogadriz', 'Jogadesa'], correct: 0, hint: 'Troca "or" por "ora"' },
+                { question: 'A palavra "chutou" está no tempo:', options: ['Presente', 'Passado', 'Futuro', 'Infinitivo'], correct: 1, hint: 'A ação já aconteceu' },
+                { question: 'Qual é o coletivo de jogadores?', options: ['Time', 'Bando', 'Grupo', 'Equipe'], correct: 3, hint: 'Também pode ser "time", mas o mais específico é...' },
+                { question: 'Separe as sílabas: FUTEBOL', options: ['FU-TE-BOL', 'FUT-E-BOL', 'FUTE-BOL', 'FU-TEBOL'], correct: 0, hint: 'Três sílabas simples' },
+                { question: 'A palavra "gol" tem quantas letras?', options: ['2', '3', '4', '5'], correct: 1, hint: 'Conte: G-O-L' },
+                { question: 'Qual é o plural de "troféu"?', options: ['Troféus', 'Troféis', 'Trofés', 'Troféues'], correct: 0, hint: 'Adiciona "S" ao final' },
+                { question: 'Complete: Nós ____ ao estádio.', options: ['vai', 'vamos', 'vão', 'vais'], correct: 1, hint: 'O verbo deve concordar com "nós"' }
+            ],
+            matematica: [
+                { question: 'Se o Bahia marcou 3 gols no primeiro tempo e 2 no segundo, quantos gols marcou ao todo?', options: ['4', '5', '6', '7'], correct: 1, hint: '3 + 2 = ?' },
+                { question: 'Um estádio tem 50.000 lugares. Se 25.000 estão ocupados, quantos lugares estão vazios?', options: ['20.000', '25.000', '30.000', '35.000'], correct: 1, hint: '50.000 - 25.000 = ?' },
+                { question: 'Se cada jogador bebe 2 litros de água e o time tem 11 jogadores, quantos litros são necessários?', options: ['20', '22', '24', '26'], correct: 1, hint: '11 × 2 = ?' },
+                { question: 'Um jogo tem 90 minutos. Se já passaram 45 minutos, quanto tempo falta?', options: ['30', '40', '45', '50'], correct: 2, hint: '90 - 45 = ?' },
+                { question: 'Quanto é 7 x 8?', options: ['54', '56', '58', '60'], correct: 1, hint: '7 × 8 está na tabuada do 7 e do 8' },
+                { question: 'O Bahia ganhou 3 partidas e perdeu 2. Quantos jogos fez ao todo?', options: ['4', '5', '6', '7'], correct: 1, hint: '3 + 2 = ?' },
+                { question: 'Se um ingresso custa R$ 50 e você compra 3, quanto gastará?', options: ['R$ 100', 'R$ 150', 'R$ 200', 'R$ 250'], correct: 1, hint: '50 × 3 = ?' },
+                { question: 'Quanto é 144 ÷ 12?', options: ['10', '11', '12', '13'], correct: 2, hint: '12 × ? = 144' },
+                { question: 'Se o time marcou 20 gols em 5 jogos, quantos gols por jogo em média?', options: ['3', '4', '5', '6'], correct: 1, hint: '20 ÷ 5 = ?' },
+                { question: 'Quanto é 15 + 28?', options: ['42', '43', '44', '45'], correct: 1, hint: '15 + 28, some as unidades: 5+8=13' },
+                { question: 'Um campo tem 100m de comprimento. Quantos cm são?', options: ['1.000', '10.000', '100.000', '1.000.000'], correct: 1, hint: '1 metro = 100 centímetros' },
+                { question: 'Se você tem R$ 200 e gasta R$ 85, quanto sobra?', options: ['R$ 105', 'R$ 115', 'R$ 125', 'R$ 135'], correct: 1, hint: '200 - 85 = ?' },
+                { question: 'Quanto é 9 x 7?', options: ['61', '62', '63', '64'], correct: 2, hint: '9 × 7 = 63' },
+                { question: 'Qual é a metade de 80?', options: ['30', '35', '40', '45'], correct: 2, hint: '80 ÷ 2 = ?' },
+                { question: 'Se um jogador marca 3 gols por jogo em 4 jogos, quantos gols ao todo?', options: ['10', '11', '12', '13'], correct: 2, hint: '3 × 4 = ?' },
+                { question: 'Quanto é 100 - 37?', options: ['61', '62', '63', '64'], correct: 2, hint: '100 - 37 = 63' },
+                { question: 'Se o Bahia ganhou 2 títulos brasileiros, quantos faltam para 5?', options: ['2', '3', '4', '5'], correct: 1, hint: '5 - 2 = ?' },
+                { question: 'Quanto é 8 x 9?', options: ['70', '71', '72', '73'], correct: 2, hint: '8 × 9 = 72' },
+                { question: 'Um time tem 23 jogadores. Quantas dezenas completas?', options: ['1', '2', '3', '4'], correct: 1, hint: '23 tem 2 dezenas e 3 unidades' },
+                { question: 'Quanto é 36 ÷ 6?', options: ['5', '6', '7', '8'], correct: 1, hint: '6 × ? = 36' }
+            ],
+            ciencias: [
+                { question: 'Por que a grama do campo é verde?', options: ['Por causa da clorofila', 'Por causa da água', 'Por causa do sol', 'Por causa da terra'], correct: 0, hint: 'É uma substância que dá cor verde às plantas' },
+                { question: 'O que o corpo precisa beber para se manter hidratado?', options: ['Refrigerante', 'Água', 'Suco de caixinha', 'Café'], correct: 1, hint: 'É fundamental para a vida, não tem cor nem sabor' },
+                { question: 'Qual órgão bombeia o sangue?', options: ['Pulmão', 'Estômago', 'Coração', 'Fígado'], correct: 2, hint: 'Fica no peito e bate o tempo todo' },
+                { question: 'Por que suamos durante exercícios?', options: ['Para resfriar o corpo', 'Para eliminar toxinas', 'Por estar com febre', 'Por falta de água'], correct: 0, hint: 'O suor ajuda a controlar a temperatura' },
+                { question: 'Quantos ossos tem o corpo humano adulto?', options: ['186', '196', '206', '216'], correct: 2, hint: 'Mais de 200 ossos' },
+                { question: 'Qual gás as plantas liberam?', options: ['Gás carbônico', 'Oxigênio', 'Nitrogênio', 'Hidrogênio'], correct: 1, hint: 'É o gás que nós respiramos' },
+                { question: 'Qual é o maior órgão do corpo humano?', options: ['Fígado', 'Coração', 'Pulmão', 'Pele'], correct: 3, hint: 'Cobre todo o nosso corpo' },
+                { question: 'O que acontece quando o corpo não tem água suficiente?', options: ['Desidratação', 'Febre', 'Gripe', 'Cansaço'], correct: 0, hint: 'Falta de água no organismo' },
+                { question: 'Qual sentido usamos para ver?', options: ['Audição', 'Visão', 'Tato', 'Olfato'], correct: 1, hint: 'Usamos os olhos' },
+                { question: 'Quantos dentes tem um adulto?', options: ['28', '30', '32', '34'], correct: 2, hint: 'Mais de 30 dentes' },
+                { question: 'O que protege o cérebro?', options: ['Crânio', 'Costelas', 'Coluna', 'Pele'], correct: 0, hint: 'É um osso da cabeça' },
+                { question: 'Qual nutriente fornece mais energia?', options: ['Vitaminas', 'Proteínas', 'Carboidratos', 'Minerais'], correct: 2, hint: 'Está no pão, arroz e massas' },
+                { question: 'Onde ocorre a digestão?', options: ['Pulmão', 'Coração', 'Estômago', 'Cérebro'], correct: 2, hint: 'É onde a comida é processada' },
+                { question: 'Qual órgão filtra o sangue?', options: ['Fígado', 'Rim', 'Pulmão', 'Intestino'], correct: 1, hint: 'Temos dois deles, produzem urina' },
+                { question: 'O que é fotossíntese?', options: ['Respiração das plantas', 'Produção de alimento pelas plantas', 'Crescimento das plantas', 'Reprodução das plantas'], correct: 1, hint: 'Plantas usam luz solar para fazer comida' },
+                { question: 'Quantos músculos tem o corpo humano aproximadamente?', options: ['400', '500', '600', '700'], correct: 2, hint: 'Mais de 600 músculos' },
+                { question: 'Qual é a função do pulmão?', options: ['Bombear sangue', 'Respirar', 'Digerir', 'Pensar'], correct: 1, hint: 'Capta oxigênio do ar' },
+                { question: 'O que causa cárie?', options: ['Açúcar e bactérias', 'Água', 'Frutas', 'Vegetais'], correct: 0, hint: 'Doce e falta de higiene bucal' },
+                { question: 'Qual parte da planta absorve água?', options: ['Folha', 'Flor', 'Raiz', 'Caule'], correct: 2, hint: 'Fica embaixo da terra' },
+                { question: 'O que é o DNA?', options: ['Material genético', 'Um osso', 'Um músculo', 'Um órgão'], correct: 0, hint: 'Carrega informações hereditárias' }
+            ],
+            historia: [
+                { question: 'Em que ano o Bahia foi fundado?', options: ['1931', '1935', '1940', '1945'], correct: 0, hint: 'Foi na década de 1930' },
+                { question: 'Quantos títulos brasileiros o Bahia conquistou?', options: ['1', '2', '3', '4'], correct: 1, hint: 'Foi campeão em 1959 e 1988' },
+                { question: 'Quem descobriu o Brasil?', options: ['Cristóvão Colombo', 'Pedro Álvares Cabral', 'Vasco da Gama', 'Américo Vespúcio'], correct: 1, hint: 'Português que chegou em 1500' },
+                { question: 'Em que ano o Brasil foi descoberto?', options: ['1492', '1500', '1508', '1530'], correct: 1, hint: 'Ano redondo do século XVI' },
+                { question: 'Quem foi o primeiro presidente do Brasil?', options: ['Getúlio Vargas', 'Deodoro da Fonseca', 'Juscelino Kubitschek', 'Dom Pedro II'], correct: 1, hint: 'Militar que proclamou a República' },
+                { question: 'Quando foi proclamada a República no Brasil?', options: ['1822', '1888', '1889', '1891'], correct: 2, hint: 'Um ano depois da abolição' },
+                { question: 'Quem libertou os escravos no Brasil?', options: ['Dom Pedro I', 'Dom Pedro II', 'Princesa Isabel', 'Getúlio Vargas'], correct: 2, hint: 'Filha de Dom Pedro II' },
+                { question: 'Em que ano foi abolida a escravidão?', options: ['1822', '1850', '1888', '1889'], correct: 2, hint: 'Lei Áurea em 1888' },
+                { question: 'Quando o Brasil se tornou independente?', options: ['1500', '1822', '1888', '1889'], correct: 1, hint: 'Grito do Ipiranga' },
+                { question: 'Quem proclamou a independência?', options: ['Dom Pedro I', 'Dom Pedro II', 'Tiradentes', 'Princesa Isabel'], correct: 0, hint: 'Filho de Dom João VI' },
+                { question: 'Qual foi a capital do Brasil antes de Brasília?', options: ['Salvador', 'São Paulo', 'Rio de Janeiro', 'Ouro Preto'], correct: 2, hint: 'Cidade maravilhosa' },
+                { question: 'Quando Brasília foi inaugurada?', options: ['1950', '1960', '1970', '1980'], correct: 1, hint: 'Governo JK, década de 60' },
+                { question: 'Quem foi Tiradentes?', options: ['Herói da Inconfidência', 'Presidente', 'Imperador', 'Militar'], correct: 0, hint: 'Mártir da independência mineira' },
+                { question: 'Salvador foi a primeira capital por quantos anos?', options: ['100', '150', '200', '250'], correct: 2, hint: 'De 1549 a 1763' },
+                { question: 'Quem foi Zumbi dos Palmares?', options: ['Líder quilombola', 'Imperador', 'Presidente', 'Explorador'], correct: 0, hint: 'Líder do Quilombo dos Palmares' },
+                { question: 'Em que século o Brasil foi descoberto?', options: ['XIV', 'XV', 'XVI', 'XVII'], correct: 2, hint: 'Século 16 (1500)' },
+                { question: 'Quantos anos durou a escravidão no Brasil?', options: ['300', '350', '388', '400'], correct: 2, hint: 'Quase 400 anos' },
+                { question: 'Quem foi Dom Pedro II?', options: ['Primeiro imperador', 'Segundo imperador', 'Presidente', 'Descobridor'], correct: 1, hint: 'Reinou por 49 anos' },
+                { question: 'O Bahia foi campeão brasileiro em que anos?', options: ['1959 e 1988', '1959 e 1968', '1960 e 1970', '1961 e 1971'], correct: 0, hint: 'Primeiro e último título brasileiro' },
+                { question: 'Qual foi a primeira Copa do Mundo?', options: ['1928', '1930', '1932', '1934'], correct: 1, hint: 'No Uruguai, década de 30' }
+            ],
+            geografia: [
+                { question: 'Em qual estado fica Salvador?', options: ['São Paulo', 'Rio de Janeiro', 'Bahia', 'Minas Gerais'], correct: 2, hint: 'É a capital do estado' },
+                { question: 'Qual é a capital da Bahia?', options: ['Brasília', 'Salvador', 'Recife', 'Fortaleza'], correct: 1, hint: 'Primeira capital do Brasil' },
+                { question: 'Qual é a capital do Brasil?', options: ['São Paulo', 'Rio de Janeiro', 'Brasília', 'Salvador'], correct: 2, hint: 'No centro do país' },
+                { question: 'Quantos estados tem o Brasil?', options: ['24', '25', '26', '27'], correct: 3, hint: '26 estados + DF' },
+                { question: 'Qual é o maior estado do Brasil?', options: ['São Paulo', 'Bahia', 'Amazonas', 'Minas Gerais'], correct: 2, hint: 'Na região Norte' },
+                { question: 'Qual é o menor estado do Brasil?', options: ['Sergipe', 'Alagoas', 'Rio de Janeiro', 'Espírito Santo'], correct: 0, hint: 'Vizinho da Bahia' },
+                { question: 'Qual rio passa por Salvador?', options: ['Rio Amazonas', 'Rio São Francisco', 'Rio Paraguaçu', 'Rio Paraná'], correct: 2, hint: 'Nasce na Chapada Diamantina' },
+                { question: 'Quantos continentes existem?', options: ['4', '5', '6', '7'], correct: 2, hint: 'Seis continentes habitados' },
+                { question: 'Em qual continente fica o Brasil?', options: ['África', 'Ásia', 'Europa', 'América'], correct: 3, hint: 'América do Sul' },
+                { question: 'Qual é o maior país do mundo?', options: ['Brasil', 'China', 'Rússia', 'Estados Unidos'], correct: 2, hint: 'Ocupa dois continentes' },
+                { question: 'Qual é o oceano que banha Salvador?', options: ['Pacífico', 'Atlântico', 'Índico', 'Ártico'], correct: 1, hint: 'Banha o litoral brasileiro' },
+                { question: 'Qual é a região da Bahia no Brasil?', options: ['Sul', 'Sudeste', 'Nordeste', 'Norte'], correct: 2, hint: 'Onde fica Salvador' },
+                { question: 'Quantas regiões tem o Brasil?', options: ['3', '4', '5', '6'], correct: 2, hint: 'Norte, Nordeste, Centro-Oeste, Sudeste, Sul' },
+                { question: 'Qual é o maior rio do mundo?', options: ['Nilo', 'Amazonas', 'Mississipi', 'Yangtzé'], correct: 1, hint: 'Passa pelo Brasil' },
+                { question: 'Qual é a montanha mais alta do mundo?', options: ['Pico da Neblina', 'Kilimanjaro', 'Everest', 'Aconcágua'], correct: 2, hint: 'Fica no Himalaia' },
+                { question: 'Qual país tem formato de bota?', options: ['Espanha', 'França', 'Itália', 'Grécia'], correct: 2, hint: 'País da pizza e macarrão' },
+                { question: 'Qual é a capital da França?', options: ['Londres', 'Berlim', 'Paris', 'Roma'], correct: 2, hint: 'Cidade da Torre Eiffel' },
+                { question: 'Em que continente fica o Egito?', options: ['Ásia', 'Europa', 'África', 'Oceania'], correct: 2, hint: 'Continente das pirâmides' },
+                { question: 'Qual é a linha imaginária que divide a Terra ao meio?', options: ['Trópico', 'Meridiano', 'Equador', 'Círculo'], correct: 2, hint: 'Divide Norte e Sul' },
+                { question: 'Quantos hemisférios tem a Terra?', options: ['2', '3', '4', '5'], correct: 2, hint: 'Norte/Sul e Leste/Oeste' }
+            ],
+            atualidades: [
+                { question: 'Qual é o atual presidente do Bahia?', options: ['Emerson Ferretti', 'Guilherme Bellintani', 'Marcelo Sant\'Ana', 'Outro'], correct: 1, hint: 'Assumiu em 2018' },
+                { question: 'Em qual divisão o Bahia joga atualmente?', options: ['Série A', 'Série B', 'Série C', 'Série D'], correct: 0, hint: 'Primeira divisão' },
+                { question: 'Qual é o estádio principal do Bahia?', options: ['Pituaçu', 'Arena Fonte Nova', 'Barradão', 'Carneirão'], correct: 1, hint: 'Inaugurado para Copa 2014' },
+                { question: 'Quantos habitantes tem Salvador aproximadamente?', options: ['1 milhão', '2 milhões', '3 milhões', '4 milhões'], correct: 2, hint: 'Quase 3 milhões' },
+                { question: 'Qual evento cultural é famoso na Bahia?', options: ['Carnaval', 'Festa Junina', 'Oktoberfest', 'Parintins'], correct: 0, hint: 'Maior festa popular do mundo' },
+                { question: 'Qual é a comida típica baiana?', options: ['Feijoada', 'Acarajé', 'Churrasco', 'Pizza'], correct: 1, hint: 'Feito com feijão fradinho' },
+                { question: 'Quem é o atual governador da Bahia (2025)?', options: ['Rui Costa', 'Jerônimo Rodrigues', 'ACM Neto', 'Jaques Wagner'], correct: 1, hint: 'Eleito em 2022' },
+                { question: 'Qual é o apelido do Bahia?', options: ['Leão', 'Esquadrão de Aço', 'Tricolor', 'Bahêa'], correct: 1, hint: 'Time forte como aço' },
+                { question: 'Quais são as cores do Bahia?', options: ['Verde e branco', 'Azul, vermelho e branco', 'Preto e branco', 'Amarelo e azul'], correct: 1, hint: 'Tricolor baiano' },
+                { question: 'Qual é o mascote do Bahia?', options: ['Leão', 'Super-Homem', 'Águia', 'Tigre'], correct: 1, hint: 'Herói dos quadrinhos' },
+                { question: 'Em que ano o Bahia voltou para a Série A mais recentemente antes de 2023?', options: ['2017', '2018', '2019', '2020'], correct: 1, hint: 'Ficou até 2021' },
+                { question: 'Quantas Copas do Nordeste o Bahia tem?', options: ['2', '3', '4', '5'], correct: 2, hint: 'Maior campeão' },
+                { question: 'Qual é a maior torcida do Nordeste?', options: ['Sport', 'Bahia', 'Fortaleza', 'Santa Cruz'], correct: 1, hint: 'Nação Tricolor' },
+                { question: 'Quem é considerado ídolo máximo do Bahia?', options: ['Bobô', 'Charles', 'Souza', 'Douglas'], correct: 0, hint: 'Maior artilheiro da história' },
+                { question: 'Em que ano foi inaugurada a Arena Fonte Nova?', options: ['2011', '2012', '2013', '2014'], correct: 2, hint: 'Para a Copa do Mundo' },
+                { question: 'Qual é o principal rival do Bahia?', options: ['Vitória', 'Sport', 'Fortaleza', 'Náutico'], correct: 0, hint: 'Clássico Ba-Vi' },
+                { question: 'Como se chama o clássico Bahia x Vitória?', options: ['Ba-Vi', 'Clássico da Paz', 'Derby', 'Clássico das Multidões'], correct: 0, hint: 'Junção dos nomes' },
+                { question: 'Quantos jogadores tem em campo no futebol?', options: ['9', '10', '11', '12'], correct: 2, hint: 'Onze de cada lado' },
+                { question: 'Quanto tempo dura cada tempo de jogo?', options: ['40 minutos', '45 minutos', '50 minutos', '60 minutos'], correct: 1, hint: 'Dois tempos de 45' },
+                { question: 'Quem é o artilheiro histórico do Bahia?', options: ['Bobô', 'Carlito', 'Charles', 'Souza'], correct: 0, hint: 'Mais de 200 gols' }
+            ],
+            ingles: [
+                { question: 'Como se diz "bola" em inglês?', options: ['Ball', 'Goal', 'Game', 'Team'], correct: 0, hint: 'Começa com B' },
+                { question: 'Como se diz "gol" em inglês?', options: ['Ball', 'Goal', 'Game', 'Score'], correct: 1, hint: 'Parecido com português' },
+                { question: 'Como se diz "time" em inglês?', options: ['Ball', 'Goal', 'Team', 'Player'], correct: 2, hint: 'Começa com T' },
+                { question: 'Como se diz "jogador" em inglês?', options: ['Player', 'Coach', 'Referee', 'Fan'], correct: 0, hint: 'Quem joga o jogo' },
+                { question: 'Como se diz "campo" em inglês?', options: ['Field', 'Court', 'Stadium', 'Arena'], correct: 0, hint: 'Começa com F' },
+                { question: 'Qual é a tradução de "blue"?', options: ['Verde', 'Azul', 'Vermelho', 'Amarelo'], correct: 1, hint: 'Cor do céu' },
+                { question: 'Qual é a tradução de "red"?', options: ['Azul', 'Verde', 'Vermelho', 'Branco'], correct: 2, hint: 'Cor do fogo' },
+                { question: 'Como se diz "futebol" em inglês?', options: ['Basketball', 'Football', 'Volleyball', 'Baseball'], correct: 1, hint: 'Foot = pé' },
+                { question: 'Como se diz "vitória" em inglês?', options: ['Win', 'Loss', 'Draw', 'Game'], correct: 0, hint: 'Três letras, começa com W' },
+                { question: 'Como se diz "derrota" em inglês?', options: ['Win', 'Victory', 'Loss', 'Draw'], correct: 2, hint: 'Oposto de win' },
+                { question: 'Qual número é "one"?', options: ['1', '2', '3', '4'], correct: 0, hint: 'Primeiro número' },
+                { question: 'Qual número é "ten"?', options: ['5', '10', '15', '20'], correct: 1, hint: 'Dez' },
+                { question: 'Como se diz "campeão" em inglês?', options: ['Champion', 'Winner', 'Player', 'Team'], correct: 0, hint: 'Começa com Ch' },
+                { question: 'O que significa "coach"?', options: ['Jogador', 'Técnico', 'Torcedor', 'Árbitro'], correct: 1, hint: 'Treina o time' },
+                { question: 'O que significa "fan"?', options: ['Jogador', 'Técnico', 'Torcedor', 'Goleiro'], correct: 2, hint: 'Apoia o time' },
+                { question: 'Como se diz "goleiro" em inglês?', options: ['Defender', 'Goalkeeper', 'Forward', 'Midfielder'], correct: 1, hint: 'Goal + keeper (guardião)' },
+                { question: 'O que significa "referee"?', options: ['Jogador', 'Técnico', 'Árbitro', 'Torcedor'], correct: 2, hint: 'Apita o jogo' },
+                { question: 'Como se diz "estádio" em inglês?', options: ['Field', 'Stadium', 'Court', 'Gym'], correct: 1, hint: 'Parecido com português' },
+                { question: 'O que significa "match"?', options: ['Bola', 'Gol', 'Partida', 'Time'], correct: 2, hint: 'É um jogo' },
+                { question: 'Como se diz "troféu" em inglês?', options: ['Prize', 'Trophy', 'Medal', 'Cup'], correct: 1, hint: 'Começa com T' }
+            ]
+        };
+
+        let currentSubject = '';
+        let selectedQuestions = [];
+        let currentQuestionIndex = 0;
+        let currentPrizeIndex = 0;
+        let skipUsed = false;
+        let guruUsed = false;
+        let genieUsed = false;
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+
+        const subjectNames = {
+            'portugues': 'Português',
+            'matematica': 'Matemática',
+            'ciencias': 'Ciências',
+            'historia': 'História',
+            'geografia': 'Geografia',
+            'atualidades': 'Atualidades',
+            'ingles': 'Inglês',
+            'misto': 'Misto'
+        };
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function startGame(subject) {
+            currentSubject = subject;
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+
+            const prizeList = document.getElementById('prizeList');
+            prizeList.innerHTML = '';
+            prizeValues.forEach((prize, index) => {
+                const prizeItem = document.createElement('div');
+                prizeItem.className = 'prize-item';
+                if (index === 0) prizeItem.classList.add('current');
+                prizeItem.textContent = `${index + 1}. ${prize}`;
+                prizeItem.id = `prize-${index}`;
+                prizeList.appendChild(prizeItem);
+            });
+
+            if (subject === 'misto') {
+                const allQuestionsArray = [];
+                Object.keys(allQuestions).forEach(key => {
+                    allQuestions[key].forEach(q => {
+                        allQuestionsArray.push({ ...q, subject: key });
+                    });
+                });
+                selectedQuestions = shuffleArray(allQuestionsArray).slice(0, 20);
+            } else {
+                selectedQuestions = shuffleArray(allQuestions[subject]).slice(0, 20);
+                selectedQuestions = selectedQuestions.map(q => ({ ...q, subject: subject }));
+            }
+
+            currentQuestionIndex = 0;
+            currentPrizeIndex = 0;
+            skipUsed = false;
+            guruUsed = false;
+            genieUsed = false;
+
+            document.getElementById('skipBtn').disabled = false;
+            document.getElementById('guruBtn').disabled = false;
+            document.getElementById('genieBtn').disabled = false;
+            document.getElementById('skipBtn').classList.remove('used');
+            document.getElementById('guruBtn').classList.remove('used');
+            document.getElementById('genieBtn').classList.remove('used');
+
+            document.getElementById('currentPrize').textContent = prizeValues[0];
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = selectedQuestions[currentQuestionIndex];
+            const subjectBadge = document.getElementById('subjectBadge');
+            const questionText = document.getElementById('questionText');
+            const optionsArea = document.getElementById('optionsArea');
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('nextBtn');
+            const hintBox = document.getElementById('hintBox');
+
+            subjectBadge.textContent = subjectNames[question.subject];
+            subjectBadge.className = 'subject-badge ' + question.subject;
+            questionText.textContent = question.question;
+            feedback.style.display = 'none';
+            nextBtn.style.display = 'none';
+            hintBox.classList.remove('show');
+
+            optionsArea.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index);
+                optionsArea.appendChild(btn);
+            });
+
+            updateProgress();
+            updatePrizeLadder();
+        }
+
+        function readQuestion() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                document.getElementById('speakerBtn').classList.remove('speaking');
+                document.getElementById('speakerBtn').innerHTML = '<span>🔊</span> Ouvir Questão';
+                return;
+            }
+
+            const question = selectedQuestions[currentQuestionIndex];
+            const speakerBtn = document.getElementById('speakerBtn');
+            
+            let textToRead = `${subjectNames[question.subject]}. ${question.question}. `;
+            textToRead += `Opção A: ${question.options[0]}. `;
+            textToRead += `Opção B: ${question.options[1]}. `;
+            textToRead += `Opção C: ${question.options[2]}. `;
+            textToRead += `Opção D: ${question.options[3]}.`;
+
+            currentUtterance = new SpeechSynthesisUtterance(textToRead);
+            currentUtterance.lang = 'pt-BR';
+            currentUtterance.rate = 0.9;
+            currentUtterance.pitch = 1;
+            currentUtterance.volume = 1;
+
+            speakerBtn.classList.add('speaking');
+            speakerBtn.innerHTML = '<span>⏸️</span> Pausar';
+
+            currentUtterance.onend = function() {
+                speakerBtn.classList.remove('speaking');
+                speakerBtn.innerHTML = '<span>🔊</span> Ouvir Questão';
+            };
+
+            speechSynthesis.speak(currentUtterance);
+        }
+
+        function useSkip() {
+            if (skipUsed) return;
+            
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                document.getElementById('speakerBtn').classList.remove('speaking');
+                document.getElementById('speakerBtn').innerHTML = '<span>🔊</span> Ouvir Questão';
+            }
+            
+            skipUsed = true;
+            document.getElementById('skipBtn').disabled = true;
+            document.getElementById('skipBtn').classList.add('used');
+            
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = '⏭️ Questão pulada! Você não ganhou o prêmio desta questão.';
+            feedback.className = 'feedback skipped';
+            feedback.style.display = 'block';
+            
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.style.display = 'block';
+            
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+        }
+
+        function useGuru() {
+            if (guruUsed) return;
+            
+            guruUsed = true;
+            document.getElementById('guruBtn').disabled = true;
+            document.getElementById('guruBtn').classList.add('used');
+            
+            const question = selectedQuestions[currentQuestionIndex];
+            const hintBox = document.getElementById('hintBox');
+            const hintText = document.getElementById('hintText');
+            
+            hintText.textContent = question.hint || 'Pense bem nas opções!';
+            hintBox.classList.add('show');
+        }
+
+        function useGenie() {
+            if (genieUsed) return;
+            
+            genieUsed = true;
+            document.getElementById('genieBtn').disabled = true;
+            document.getElementById('genieBtn').classList.add('used');
+            
+            const question = selectedQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            buttons[question.correct].classList.add('highlighted');
+            
+            setTimeout(() => {
+                buttons[question.correct].classList.remove('highlighted');
+            }, 3000);
+        }
+
+        function checkAnswer(selected) {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                document.getElementById('speakerBtn').classList.remove('speaking');
+                document.getElementById('speakerBtn').innerHTML = '<span>🔊</span> Ouvir Questão';
+            }
+
+            const question = selectedQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('nextBtn');
+
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selected === question.correct) {
+                buttons[selected].classList.add('correct');
+                feedback.textContent = `⚽ Golaço! Você ganhou ${prizeValues[currentPrizeIndex]}!`;
+                feedback.className = 'feedback correct';
+                currentPrizeIndex++;
+                if (currentPrizeIndex < prizeValues.length) {
+                    document.getElementById('currentPrize').textContent = prizeValues[currentPrizeIndex];
+                }
+            } else {
+                buttons[selected].classList.add('incorrect');
+                buttons[question.correct].classList.add('correct');
+                feedback.textContent = '❌ Ops! A resposta correta era: ' + question.options[question.correct];
+                feedback.className = 'feedback incorrect';
+            }
+
+            feedback.style.display = 'block';
+            nextBtn.style.display = 'block';
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / 20) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+        }
+
+        function updatePrizeLadder() {
+            for (let i = 0; i < prizeValues.length; i++) {
+                const prizeItem = document.getElementById(`prize-${i}`);
+                if (prizeItem) {
+                    prizeItem.classList.remove('current');
+                    if (i === currentPrizeIndex) {
+                        prizeItem.classList.add('current');
+                    }
+                }
+            }
+        }
+
+        document.getElementById('nextBtn').onclick = function() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                document.getElementById('speakerBtn').classList.remove('speaking');
+                document.getElementById('speakerBtn').innerHTML = '<span>🔊</span> Ouvir Questão';
+            }
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < 20) {
+                loadQuestion();
+            } else {
+                showFinalScreen();
+            }
+        };
+
+        function showFinalScreen() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('finalScreen').style.display = 'block';
+            
+            const finalPrize = currentPrizeIndex > 0 ? prizeValues[currentPrizeIndex - 1] : 'R$ 0';
+            document.getElementById('finalScore').textContent = finalPrize;
+
+            let message = '';
+            if (currentPrizeIndex === 20) {
+                message = '🌟 INCRÍVEL! Você conquistou 1 MILHÃO! Você é um verdadeiro CRAQUE do Bahia! 🏆';
+            } else if (currentPrizeIndex >= 15) {
+                message = '⭐ SENSACIONAL! Você chegou muito longe! Parabéns!';
+            } else if (currentPrizeIndex >= 10) {
+                message = '👏 MUITO BOM! Você ganhou um belo prêmio!';
+            } else if (currentPrizeIndex >= 5) {
+                message = '💪 BOM TRABALHO! Continue praticando!';
+            } else {
+                message = '🎯 Continue tentando! Todo campeão precisa treinar!';
+            }
+
+            document.getElementById('finalMessage').textContent = message;
+        }
+
+        function backToMenu() {
+            document.getElementById('finalScreen').style.display = 'none';
+            document.getElementById('menuScreen').classList.remove('hidden');
+        }
+
+        // Memory Game Functions
+        function startMemoryGame() {
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('memoryGameScreen').classList.remove('hidden');
+            initMemoryGame();
+        }
+
+        function initMemoryGame() {
+            // Select 6 random images
+            const shuffledImages = shuffleArray([...memoryImages]);
+            const selectedImages = shuffledImages.slice(0, 6);
+            
+            // Create pairs and shuffle
+            memoryCards = [...selectedImages, ...selectedImages];
+            memoryCards = shuffleArray(memoryCards);
+            
+            // Reset game state
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            seconds = 0;
+            
+            // Update UI
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('pairs').textContent = '0';
+            document.getElementById('timer').textContent = '0:00';
+            document.getElementById('victoryMessage').style.display = 'none';
+            
+            // Create board
+            const board = document.getElementById('memoryBoard');
+            board.innerHTML = '';
+            
+            memoryCards.forEach((image, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.image = image;
+                
+                card.innerHTML = `
+                    <div class="card-face card-back">
+                        <img src="${cardBackImage}" alt="Bahia" onerror="handleImageError(this)">
+                    </div>
+                    <div class="card-face card-front">
+                        <img src="${image}" alt="Carta" onerror="handleImageError(this)">
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => flipCard(card));
+                board.appendChild(card);
+            });
+            
+            // Start timer
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function handleImageError(img) {
+            console.log('Erro ao carregar imagem:', img.src);
+            img.style.display = 'none';
+            const parent = img.parentElement;
+            const text = document.createElement('div');
+            text.textContent = '❌ Imagem';
+            text.style.fontSize = '12px';
+            text.style.color = '#666';
+            parent.appendChild(text);
+        }
+
+        function flipCard(card) {
+            // Check if card can be flipped
+            if (flippedCards.length >= 2) return;
+            if (card.classList.contains('flipped')) return;
+            if (card.classList.contains('matched')) return;
+            
+            // Flip the card
+            card.classList.add('flipped');
+            flippedCards.push(card);
+            
+            // Check for match when 2 cards are flipped
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                
+                setTimeout(checkMatch, 800);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const image1 = card1.dataset.image;
+            const image2 = card2.dataset.image;
+            
+            if (image1 === image2) {
+                // Match found
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('pairs').textContent = matchedPairs;
+                
+                // Check for victory
+                if (matchedPairs === 6) {
+                    clearInterval(timerInterval);
+                    setTimeout(() => {
+                        document.getElementById('victoryMessage').style.display = 'block';
+                    }, 500);
+                }
+            } else {
+                // No match - flip back
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+            }
+            
+            flippedCards = [];
+        }
+
+        function updateTimer() {
+            seconds++;
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            document.getElementById('timer').textContent = 
+                `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function resetMemoryGame() {
+            if (timerInterval) clearInterval(timerInterval);
+            initMemoryGame();
+        }
+
+        function backToMenuFromMemory() {
+            if (timerInterval) clearInterval(timerInterval);
+            document.getElementById('memoryGameScreen').classList.add('hidden');
+            document.getElementById('menuScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
